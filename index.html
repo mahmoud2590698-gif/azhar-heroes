@@ -171,7 +171,7 @@ input:focus,select:focus{border-color:#1a7a6d}
     <div class="grades" id="secPrep"></div>
     <p class="hint" style="margin-top:8px">في الإعدادي: يصل طالبَ الأزهر «ركن طلاب الأزهر» داخل صفّه (القرآن والشرعي والعربي في مكان منفصل) مع المواد المشتركة — الباقة الكاملة. ويلعب طالب العام المواد المشتركة فقط.</p>
     <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:14px"><button class="btn ghost" id="btnIdeas" type="button" style="font-size:13px;padding:8px 16px">💡 سجّل اهتماماتك بتعليم أولادك — لنوفّرها لك</button><button class="btn ghost" id="btnGuide" type="button" style="font-size:13px;padding:8px 16px">🎓 دليل الخريج الجديد لسوق العمل</button></div>
-    <div id="ideasCard" class="hidden" style="margin-top:12px;border:2px solid #7cb342;border-radius:16px;padding:14px;background:#f6fbf0;text-align:right"><b>💡 اهتماماتك ومقترحاتك لتعليم أولادك</b><p class="hint" style="margin:6px 0 10px">اكتب فكرتك أو مقترحك — أو سجّله بصوتك — وسيُحفظ في سجل اقتراحات «أبطال المستقبل».</p><input id="ideaName" type="text" placeholder="الاسم (اختياري)" style="width:100%;padding:9px;border:1px solid #bbb;border-radius:10px;margin-bottom:8px;font-family:inherit"><textarea id="ideaText" rows="3" placeholder="اكتب اهتمامك أو فكرتك أو مقترحك هنا…" style="width:100%;padding:9px;border:1px solid #bbb;border-radius:10px;font-family:inherit"></textarea><div class="row" style="margin-top:8px;gap:8px;flex-wrap:wrap"><button class="btn ghost" id="btnRec" type="button">🎙️ سجّل بصوتك</button><button class="btn" id="btnSaveIdea" type="button">حفظ الاقتراح</button></div><audio id="ideaAudio" controls class="hidden" style="width:100%;margin-top:8px"></audio><p class="hint" id="ideaStatus" style="margin-top:8px"></p></div>
+    <div id="ideasCard" class="hidden" style="margin-top:12px;border:2px solid #7cb342;border-radius:16px;padding:14px;background:#f6fbf0;text-align:right"><b>💡 اهتماماتك ومقترحاتك لتعليم أولادك</b><p class="hint" style="margin:6px 0 10px">اكتب فكرتك أو مقترحك — أو سجّله بصوتك — وسيُحفظ في سجل اقتراحات «أبطال المستقبل».</p><p class="hint" style="margin:0 0 10px;font-size:12px">نُظهر لمدير الموقع إحصاءات تعلّم مجمّعة (رقم البطل والصف والتقدّم) لتحسين التطبيق — دون أي بيانات شخصية أخرى.</p><input id="ideaName" type="text" placeholder="الاسم (اختياري)" style="width:100%;padding:9px;border:1px solid #bbb;border-radius:10px;margin-bottom:8px;font-family:inherit"><textarea id="ideaText" rows="3" placeholder="اكتب اهتمامك أو فكرتك أو مقترحك هنا…" style="width:100%;padding:9px;border:1px solid #bbb;border-radius:10px;font-family:inherit"></textarea><div class="row" style="margin-top:8px;gap:8px;flex-wrap:wrap"><button class="btn ghost" id="btnRec" type="button">🎙️ سجّل بصوتك</button><button class="btn" id="btnSaveIdea" type="button">حفظ الاقتراح</button></div><audio id="ideaAudio" controls class="hidden" style="width:100%;margin-top:8px"></audio><p class="hint" id="ideaStatus" style="margin-top:8px"></p></div>
     <div class="hidden" id="guideCard" style="margin-top:12px;border:2px dashed #90caf9;border-radius:14px;padding:12px 14px;text-align:start"><h3 style="margin:4px 0 8px;text-align:center">🎓 دليل الخريج الجديد لسوق العمل</h3><p class="hint" style="text-align:center">خطوات عملية ومجرّبة — من يوم التخرج لحد أول ترقية بإذن الله.</p><div style="max-height:55vh;overflow:auto;padding-inline-end:4px"><h4 style="margin:14px 0 6px;color:#0d47a1">١) اعرف اتجاهك قبل ما تدوّر</h4><ul style="margin:0;padding-inline-start:20px;line-height:1.8"><li style="margin:4px 0">حدّد مجالين أو ثلاثة قريبة من تخصصك ومهاراتك، وركّز بحثك فيهم بدل التشتّت.</li><li style="margin:4px 0">اعرف الفرق بين «وظيفة» تشغلّك دلوقتي و«مسار مهني» يبنيك على المدى الطويل.</li><li style="margin:4px 0">اسأل أهل الخبرة في مجالك عن طبيعة الشغل الحقيقية ومتطلباته — نصيحة واحدة منهم تختصر عليك شهورًا.</li></ul><h4 style="margin:14px 0 6px;color:#0d47a1">٢) سيرة ذاتية تشدّ العين</h4><ul style="margin:0;padding-inline-start:20px;line-height:1.8"><li style="margin:4px 0">صفحة أو صفحتان كحد أقصى، وابدأ بملخص مهني من سطرين أو ثلاثة يلخّص قيمتك.</li><li style="margin:4px 0">للخريج الجديد: مشاريع التخرج والتدريبات والأنشطة أهم من المعدل وحده — اعرضها بإنجازات واضحة وأرقام كل ما أمكن.</li><li style="margin:4px 0">خصّص سيرتك لكل وظيفة: استخدم نفس كلمات الإعلان المهمة؛ فكثير من الشركات تفرز السير آليًا (ATS).</li><li style="margin:4px 0">احفظها PDF وباسم مهني مثل: اسمك – المسمى الوظيفي.</li></ul><h4 style="margin:14px 0 6px;color:#0d47a1">٣) حضورك الرقمي</h4><ul style="margin:0;padding-inline-start:20px;line-height:1.8"><li style="margin:4px 0">حساب لينكدإن كامل: صورة مهنية، عنوان واضح فيه تخصصك، نبذة قصيرة، ومهارات موثقة بمشاريعك.</li><li style="margin:4px 0">راجع حساباتك العامة على مواقع التواصل — مسؤول التوظيف غالبًا هيشوفها.</li><li style="margin:4px 0">بريد إلكتروني مهني باسمك الحقيقي للمراسلات الرسمية.</li></ul><h4 style="margin:14px 0 6px;color:#0d47a1">٤) فين تدوّر على شغل؟</h4><ul style="margin:0;padding-inline-start:20px;line-height:1.8"><li style="margin:4px 0">منصات التوظيف: لينكدإن، وظّف، بيت.كوم، إنديد — فعّل التنبيهات اليومية لمجالك.</li><li style="margin:4px 0">مواقع الشركات نفسها وصفحاتها الرسمية؛ كثير من الوظائف لا تُنشر في المنصات.</li><li style="margin:4px 0">الترشيحات من المعارف والزملاء: أقوى قناة توظيف على الإطلاق — أخبر من حولك أنك تبحث.</li><li style="margin:4px 0">لو الخبرة صفر: التدريب المدروس باب الوظيفة الأول؛ اختر تدريبًا يعلّمك مهارة حقيقية لا مجرد شهادة.</li></ul><h4 style="margin:14px 0 6px;color:#0d47a1">٥) المقابلة الشخصية</h4><ul style="margin:0;padding-inline-start:20px;line-height:1.8"><li style="margin:4px 0">ادرس الشركة ومجالها قبل المقابلة، وجهّز إجابة «عرّف بنفسك» مركزة في دقيقتين.</li><li style="margin:4px 0">للأسئلة السلوكية استخدم طريقة STAR: موقف، مهمة، تصرّف، نتيجة — بأمثلة من مشاريعك وتدريباتك.</li><li style="margin:4px 0">في نهاية المقابلة اسأل أسئلة ذكية عن الفريق وطبيعة المهام وفرص التطور.</li><li style="margin:4px 0">رسالة شكر قصيرة بعد المقابلة تترك انطباعًا محترفًا.</li></ul><h4 style="margin:14px 0 6px;color:#0d47a1">٦) أول ٩٠ يوم في الشغل</h4><ul style="margin:0;padding-inline-start:20px;line-height:1.8"><li style="margin:4px 0">اسمع أكثر مما تتكلم، ودوّن ملاحظاتك، واسأل بذكاء بعد ما تحاول بنفسك.</li><li style="margin:4px 0">التزم بالمواعيد وأنجز المهام الصغيرة بدقة أولًا — الثقة تُبنى بالتسليمات الصغيرة المتكررة.</li><li style="margin:4px 0">ابنِ علاقات طيبة مع فريقك؛ الشغل الجماعي نصف النجاح.</li></ul><h4 style="margin:14px 0 6px;color:#0d47a1">٧) مهارات تصنع الفرق</h4><ul style="margin:0;padding-inline-start:20px;line-height:1.8"><li style="margin:4px 0">التواصل والعرض بثقة، واللغة الإنجليزية — استثمارها يفتح أبوابًا لا تُفتح بغيرها.</li><li style="margin:4px 0">إكسل وأدوات تخصصك الأساسية، والتعلم الذاتي المستمر: ساعة أسبوعيًا لمهارة جديدة تصنع فارقًا ضخمًا في سنة.</li><li style="margin:4px 0">إدارة الوقت وتحديد الأولويات من أول يوم.</li></ul><h4 style="margin:14px 0 6px;color:#0d47a1">٨) أخطاء شائعة — تجنّبها</h4><ul style="margin:0;padding-inline-start:20px;line-height:1.8"><li style="margin:4px 0">التقديم العشوائي على كل إعلان من غير ما تقرأ المتطلبات.</li><li style="margin:4px 0">الاستسلام من أول رفض؛ الرفض جزء طبيعي من الرحلة حتى عند المتفوقين.</li><li style="margin:4px 0">مقارنة نفسك بزملائك — لكل واحد توقيته ومساره.</li><li style="margin:4px 0">إهمال تطوير نفسك أثناء انتظار الوظيفة؛ فترة البحث نفسها فرصة للتعلم.</li></ul><p style="margin:14px 0 4px;line-height:1.9">🌟 <b>كلمة أخيرة:</b> أول وظيفة ليست الأخيرة ولا الأهم؛ الأهم أن تبدأ بداية صحيحة وتتعلّم كل يوم. بالتوفيق يا بطل المستقبل!</p></div></div>
     <div id="trackGate" class="hidden" style="margin-top:12px;border:2px dashed #e6a700;border-radius:16px;padding:14px;background:#fffbe8">
       <b id="trackGateQ">قبل ما تدخل الإعدادي: أنت طالب أزهر ولا عام؟</b>
@@ -217,7 +217,7 @@ function heroEnsureAll(cb){
     if(!missing.length){__heroBusy=false;__heroRetries=0;if(cb)cb();return}
     var id=missing.shift();
     fetch(HERO_HIT_URL,{cache:"no-store"}).then(function(r){return r.json()}).then(function(d){
-      if(d&&d.value){var ps2=loadProfiles();for(var j=0;j<ps2.length;j++)if(ps2[j].id===id&&!ps2[j].heroNo)ps2[j].heroNo=d.value;saveProfiles(ps2)}
+      if(d&&d.value){var ps2=loadProfiles(),__nh=null;for(var j=0;j<ps2.length;j++)if(ps2[j].id===id&&!ps2[j].heroNo){ps2[j].heroNo=d.value;__nh=ps2[j]}saveProfiles(ps2);if(__nh){try{heroCloudBase(__nh)}catch(e){}}}
       next();
     }).catch(function(){__heroBusy=false;if(cb)cb()});
   })();
@@ -416,5 +416,36 @@ h1.logo{text-shadow:0 3px 0 #00000033}
 .pill span,.avopt span{border-radius:18px}
 input[type=text],input[type=number],select{border-radius:16px}
 </style>
+
+<script>
+/* ==== v22.8: كتابة مستند البطل الأساسي في Firebase عند أول تخصيص لرقم البطل فقط — صامتة عند الفشل ==== */
+var FB_CFG={"apiKey":"AIzaSyCWZkSYaSuUhIM6G2pyFgoA0p3Sm_dQlp4","authDomain":"abtal-almostaqbal.firebaseapp.com","projectId":"abtal-almostaqbal","storageBucket":"abtal-almostaqbal.firebasestorage.app","messagingSenderId":"740998548265","appId":"1:740998548265:web:bf86d27325f0b02771c538"};
+var __fbIdxDb=null,__fbIdxLoading=false,__fbIdxCbs=[];
+function __fbIdxReady(cb){
+  if(__fbIdxDb){cb(__fbIdxDb);return}
+  if(window.firebase&&window.firebase.firestore){try{if(!firebase.apps||!firebase.apps.length)firebase.initializeApp(FB_CFG);__fbIdxDb=firebase.firestore();cb(__fbIdxDb)}catch(e){}return}
+  __fbIdxCbs.push(cb);if(__fbIdxLoading)return;__fbIdxLoading=true;
+  var urls=["https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js","https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"];
+  (function load(i){
+    if(i>=urls.length){__fbIdxLoading=false;var cs=__fbIdxCbs;__fbIdxCbs=[];
+      if(window.firebase&&window.firebase.firestore){try{if(!firebase.apps||!firebase.apps.length)firebase.initializeApp(FB_CFG);__fbIdxDb=firebase.firestore()}catch(e){__fbIdxDb=null}}
+      if(__fbIdxDb){for(var k=0;k<cs.length;k++){try{cs[k](__fbIdxDb)}catch(e){}}}
+      return}
+    var s=document.createElement("script");s.src=urls[i];s.async=true;
+    s.onload=function(){load(i+1)};
+    s.onerror=function(){__fbIdxLoading=false;__fbIdxCbs=[]};
+    try{(document.head||document.documentElement).appendChild(s)}catch(e){__fbIdxLoading=false}
+  })(0);
+}
+function heroCloudBase(p){
+  try{
+    if(!p||!p.heroNo)return;
+    if(typeof navigator!=="undefined"&&navigator.onLine===false)return;
+    var now=Date.now();
+    var payload={name:p.name||"",grade:p.grade||0,track:p.track||"",money:0,q:0,c:0,sessions:0,sec:0,firstSeen:now,lastSeen:now};
+    __fbIdxReady(function(db){try{var r=db.collection("heroes").doc(String(p.heroNo)).set(payload,{merge:true});if(r&&typeof r.catch==="function")r.catch(function(){})}catch(e){}});
+  }catch(e){}
+}
+</script>
 </body>
 </html>

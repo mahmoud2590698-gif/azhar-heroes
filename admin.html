@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>لوحة تحكم أبطال المستقبل</title>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Segoe UI",Tahoma,"Noto Kufi Arabic",Arial,sans-serif;background:linear-gradient(180deg,#fff8ec,#fdf3e3);color:#3e2723;min-height:100vh}
+  header{background:linear-gradient(90deg,#2e7d6b,#1e6fd9);color:#fff;padding:16px 20px;border-radius:0 0 22px 22px;box-shadow:0 4px 14px rgba(0,0,0,.15)}
+  header h1{margin:0;font-size:22px}
+  header p{margin:4px 0 0;font-size:13px;opacity:.9}
+  main{max-width:1080px;margin:0 auto;padding:18px 14px 40px}
+  .card{background:#fff;border:2px solid #ffe0b2;border-radius:20px;padding:16px;box-shadow:0 4px 12px rgba(180,120,0,.08);margin-bottom:14px}
+  .hidden{display:none!important}
+  .btn{background:linear-gradient(180deg,#ffb300,#f08a00);color:#fff;border:0;border-radius:999px;padding:11px 26px;font-size:16px;font-family:inherit;cursor:pointer;box-shadow:0 4px 0 #c96a00}
+  .btn:active{transform:translateY(2px);box-shadow:0 2px 0 #c96a00}
+  .btn.small{padding:7px 16px;font-size:13px}
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px}
+  .stat{background:#fff;border:2px solid #ffe0b2;border-radius:20px;padding:14px;text-align:center;box-shadow:0 4px 12px rgba(180,120,0,.08)}
+  .stat .n{font-size:28px;font-weight:800;color:#e65100}
+  .stat .l{font-size:13px;color:#6d4c41;margin-top:2px}
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  th,td{padding:8px 6px;border-bottom:1px solid #f3e5cf;text-align:right;white-space:nowrap}
+  th{cursor:pointer;color:#1e6fd9;user-select:none}
+  th:hover{text-decoration:underline}
+  .wrap{overflow-x:auto}
+  input[type=text],select{padding:9px 12px;border:1.5px solid #ffcc80;border-radius:14px;font-family:inherit;font-size:14px;background:#fffdf7}
+  .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+  .chip{display:inline-block;background:#fff3e0;border:1.5px solid #ffcc80;border-radius:999px;padding:4px 12px;font-size:13px;margin:2px}
+  .center{text-align:center;padding:34px 10px}
+  .muted{color:#8d6e63;font-size:13px}
+  ol.top{margin:6px 0;padding-inline-start:22px}
+  ol.top li{margin:4px 0}
+</style>
+</head>
+<body>
+<header>
+  <h1>🛡️ لوحة تحكم أبطال المستقبل</h1>
+  <p>متابعة الأبطال وتقدّمهم — صفحة خاصة بمدير الموقع فقط</p>
+</header>
+<main>
+  <div id="bootMsg" class="card center"><p>⏳ جارٍ التحميل…</p></div>
+
+  <div id="loginBox" class="card center hidden">
+    <p style="font-size:17px">هذه اللوحة خاصة بمدير الموقع.</p>
+    <p class="muted">سجّل الدخول بحساب جوجل الخاص بالإدارة لعرض البيانات.</p>
+    <button class="btn" id="btnLogin" type="button">تسجيل الدخول بجوجل</button>
+  </div>
+
+  <div id="deniedBox" class="card center hidden">
+    <p style="font-size:18px">⛔ هذا الحساب غير مصرّح له</p>
+    <p class="muted">تم تسجيل الخروج تلقائيًا. استخدم حساب الإدارة للمتابعة.</p>
+  </div>
+
+  <div id="dash" class="hidden">
+    <div class="cards" style="margin-bottom:14px">
+      <div class="stat"><div class="n" id="sumHeroes">٠</div><div class="l">إجمالي الأبطال</div></div>
+      <div class="stat"><div class="n" id="sumToday">٠</div><div class="l">نشط اليوم</div></div>
+      <div class="stat"><div class="n" id="sumWeek">٠</div><div class="l">نشط هذا الأسبوع</div></div>
+      <div class="stat"><div class="n" id="sumMinutes">٠</div><div class="l">مجموع دقائق اللعب</div></div>
+      <div class="stat"><div class="n" id="sumQuestions">٠</div><div class="l">مجموع الأسئلة المجابة</div></div>
+    </div>
+
+    <div class="card">
+      <b>👦👧 الأبطال حسب الصف</b>
+      <div id="gradeCounts" style="margin-top:8px"></div>
+    </div>
+
+    <div class="card">
+      <div class="row" style="justify-content:space-between;margin-bottom:10px">
+        <b>🏆 ترتيب الأبطال</b>
+        <button class="btn small" id="btnRefresh" type="button">🔄 تحديث البيانات</button>
+      </div>
+      <div class="row" style="margin-bottom:10px">
+        <input type="text" id="q" placeholder="🔎 ابحث بالاسم…" style="flex:1;min-width:160px">
+        <select id="gradeFilter">
+          <option value="">كل الصفوف</option>
+        </select>
+        <span class="muted">الفرز: اضغط على عنوان أي عمود</span>
+      </div>
+      <p id="emptyMsg" class="center muted hidden">لا بيانات بعد — ستظهر هنا بيانات الأبطال بعد أول مزامنة</p>
+      <div class="wrap" id="tblWrap">
+        <table id="tbl">
+          <thead><tr>
+            <th data-sort="heroNo">رقم البطل</th>
+            <th data-sort="name">الاسم</th>
+            <th data-sort="grade">الصف</th>
+            <th>المسار</th>
+            <th data-sort="money">الفلوس (جنيه)</th>
+            <th data-sort="q">الأسئلة</th>
+            <th data-sort="c">الصح</th>
+            <th data-sort="sessions">الجلسات</th>
+            <th data-sort="sec">دقائق اللعب</th>
+            <th data-sort="lastSeen">آخر نشاط</th>
+          </tr></thead>
+          <tbody id="tbody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <b>🥇 أعلى ١٠ أبطال بالفلوس</b>
+      <ol class="top" id="top10"></ol>
+    </div>
+  </div>
+</main>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script>
+var FB_CFG={"apiKey":"AIzaSyCWZkSYaSuUhIM6G2pyFgoA0p3Sm_dQlp4","authDomain":"abtal-almostaqbal.firebaseapp.com","projectId":"abtal-almostaqbal","storageBucket":"abtal-almostaqbal.firebasestorage.app","messagingSenderId":"740998548265","appId":"1:740998548265:web:bf86d27325f0b02771c538"};
+var OWNER="mahmoudsamirazhar@gmail.com";
+var heroes=[], sortKey="money", sortDir=-1;
+function $(id){return document.getElementById(id)}
+function arNum(n){return String(n).replace(/[0-9]/g,function(d){return "٠١٢٣٤٥٦٧٨٩"[d]})}
+function fmt(n){try{return Number(n||0).toLocaleString("ar-EG")}catch(e){return arNum(String(n||0))}}
+function gradeLabel(g){g=Number(g)||0;if(g>=11&&g<=13)return "ذكاء اصطناعي";if(g>=1&&g<=9)return "الصف "+arNum(g);return arNum(g)}
+function trackLabel(t){if(t==="azhar")return "أزهر";if(t==="general")return "عام";return "—"}
+function relTime(ts){
+  if(!ts)return "—";
+  var diff=Date.now()-Number(ts),mins=Math.floor(diff/60000);
+  var rel;
+  if(mins<1)rel="الآن";
+  else if(mins<60)rel="منذ "+fmt(mins)+" دقيقة";
+  else if(mins<1440)rel="منذ "+fmt(Math.floor(mins/60))+" ساعة";
+  else rel="منذ "+fmt(Math.floor(mins/1440))+" يوم";
+  var dstr;try{dstr=new Date(Number(ts)).toLocaleDateString("ar-EG")}catch(e){dstr=new Date(Number(ts)).toISOString().slice(0,10)}
+  return rel+" ("+dstr+")";
+}
+function show(id){["bootMsg","loginBox","deniedBox","dash"].forEach(function(x){$(x).classList.toggle("hidden",x!==id)})}
+function render(){
+  var now=Date.now(),day0=new Date();day0.setHours(0,0,0,0);
+  var today=0,week=0,secSum=0,qSum=0,byGrade={};
+  heroes.forEach(function(h){
+    if(Number(h.lastSeen||0)>=day0.getTime())today++;
+    if(Number(h.lastSeen||0)>=now-7*864e5)week++;
+    secSum+=Number(h.sec||0);qSum+=Number(h.q||0);
+    var g=Number(h.grade||0);byGrade[g]=(byGrade[g]||0)+1;
+  });
+  $("sumHeroes").textContent=fmt(heroes.length);
+  $("sumToday").textContent=fmt(today);
+  $("sumWeek").textContent=fmt(week);
+  $("sumMinutes").textContent=fmt(Math.round(secSum/60));
+  $("sumQuestions").textContent=fmt(qSum);
+  var gc="";
+  for(var g=1;g<=9;g++)gc+='<span class="chip">'+gradeLabel(g)+": "+fmt(byGrade[g]||0)+"</span>";
+  var ai=0;[11,12,13].forEach(function(g){ai+=byGrade[g]||0});
+  if(ai)gc+='<span class="chip">ذكاء اصطناعي: '+fmt(ai)+"</span>";
+  $("gradeCounts").innerHTML=gc;
+  // grade filter options (rebuild once per render, keep selection)
+  var gf=$("gradeFilter"),cur=gf.value,opts='<option value="">كل الصفوف</option>';
+  Object.keys(byGrade).sort(function(a,b){return a-b}).forEach(function(g){opts+='<option value="'+g+'">'+gradeLabel(g)+"</option>"});
+  gf.innerHTML=opts;gf.value=cur;
+  // table
+  var q=($("q").value||"").trim(),rows=heroes.slice();
+  if(cur)rows=rows.filter(function(h){return Number(h.grade||0)===Number(cur)});
+  if(q)rows=rows.filter(function(h){return String(h.name||"").indexOf(q)>-1});
+  rows.sort(function(a,b){
+    var x,y;
+    if(sortKey==="heroNo"){x=Number(a.__id)||0;y=Number(b.__id)||0}
+    else if(sortKey==="name"){x=String(a.name||"");y=String(b.name||"");return sortDir*x.localeCompare(y,"ar")}
+    else{x=Number(a[sortKey]||0);y=Number(b[sortKey]||0)}
+    return sortDir*(x-y);
+  });
+  $("emptyMsg").classList.toggle("hidden",heroes.length!==0);
+  $("tblWrap").classList.toggle("hidden",heroes.length===0);
+  var html="";
+  rows.forEach(function(h){
+    html+="<tr><td>"+fmt(h.__id)+"</td><td>"+String(h.name||"")+"</td><td>"+gradeLabel(h.grade)+"</td><td>"+trackLabel(h.track)+"</td><td>"+fmt(h.money)+"</td><td>"+fmt(h.q)+"</td><td>"+fmt(h.c)+"</td><td>"+fmt(h.sessions)+"</td><td>"+fmt(Math.round(Number(h.sec||0)/60))+"</td><td>"+relTime(h.lastSeen)+"</td></tr>";
+  });
+  $("tbody").innerHTML=html;
+  // top 10 by money
+  var top=heroes.slice().sort(function(a,b){return Number(b.money||0)-Number(a.money||0)}).slice(0,10);
+  $("top10").innerHTML=top.map(function(h){return "<li>"+String(h.name||"")+" — "+gradeLabel(h.grade)+" — "+fmt(h.money)+" جنيه</li>"}).join("");
+}
+function loadAll(){
+  firebase.firestore().collection("heroes").get().then(function(snap){
+    heroes=[];
+    snap.forEach(function(d){var o=d.data()||{};o.__id=d.id;heroes.push(o)});
+    render();
+  }).catch(function(){ heroes=[]; render(); });
+}
+try{
+  firebase.initializeApp(FB_CFG);
+  var auth=firebase.auth();
+  $("btnLogin").addEventListener("click",function(){
+    try{auth.signInWithPopup(new firebase.auth.GoogleAuthProvider())}catch(e){}
+  });
+  $("btnRefresh").addEventListener("click",loadAll);
+  $("q").addEventListener("input",render);
+  $("gradeFilter").addEventListener("change",render);
+  Array.prototype.forEach.call(document.querySelectorAll("th[data-sort]"),function(th){
+    th.addEventListener("click",function(){
+      var k=th.getAttribute("data-sort");
+      if(sortKey===k)sortDir=-sortDir;else{sortKey=k;sortDir=(k==="name")?1:-1}
+      render();
+    });
+  });
+  auth.onAuthStateChanged(function(user){
+    if(!user){show("loginBox");return}
+    if(user.email!==OWNER){
+      show("deniedBox");
+      try{auth.signOut()}catch(e){}
+      return;
+    }
+    show("dash");
+    loadAll();
+  });
+}catch(e){
+  show("loginBox");
+}
+</script>
+</body>
+</html>
