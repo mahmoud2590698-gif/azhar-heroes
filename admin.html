@@ -46,6 +46,7 @@
     <p style="font-size:17px">هذه اللوحة خاصة بمدير الموقع.</p>
     <p class="muted">سجّل الدخول بحساب جوجل الخاص بالإدارة لعرض البيانات.</p>
     <button class="btn" id="btnLogin" type="button">تسجيل الدخول بجوجل</button>
+    <p id="loginErr" class="hidden" style="color:#b00020;font-size:14px;margin-top:10px"></p>
   </div>
 
   <div id="deniedBox" class="card center hidden">
@@ -185,9 +186,15 @@ function loadAll(){
 try{
   firebase.initializeApp(FB_CFG);
   var auth=firebase.auth();
+  function loginError(e){
+    var el=$("loginErr");
+    if(el){el.textContent="تعذّر تسجيل الدخول: "+((e&&(e.code||e.message))||e||"خطأ غير معروف");el.classList.remove("hidden")}
+    show("loginBox");
+  }
   $("btnLogin").addEventListener("click",function(){
-    try{auth.signInWithPopup(new firebase.auth.GoogleAuthProvider())}catch(e){}
+    auth.signInWithRedirect(new firebase.auth.GoogleAuthProvider()).catch(loginError);
   });
+  auth.getRedirectResult().catch(loginError);
   $("btnRefresh").addEventListener("click",loadAll);
   $("q").addEventListener("input",render);
   $("gradeFilter").addEventListener("change",render);
