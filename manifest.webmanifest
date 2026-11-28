@@ -1,7 +1,7 @@
 {
   "name": "أبطال المستقبل — لعبة أسئلة تعليمية لكل الصفوف (رياض أطفال وابتدائي وإعدادي)",
   "short_name": "أبطال المستقبل",
-  "description": "تطبيق أسئلة وألغاز للأزهر الابتدائي: ٢٥٠٠ سؤال بشرحها للصفوف من الأول إلى السادس، تلميحات محدودة لكل مادة، وركن لبابا وماما. يعمل بدون إنترنت بعد التثبيت.",
+  "description": "تطبيق أسئلة وألغاز تعليمي: أكثر من ٧٠٠٠ سؤال بشرحها من رياض الأطفال حتى الصف الثالث الإعدادي، مع تلميحات وأوسمة إتقان ورقم لكل بطل وركن لبابا وماما. يعمل دون إنترنت بعد التثبيت.",
   "lang": "ar",
   "dir": "rtl",
   "start_url": "index.html",
@@ -12,15 +12,21 @@
   "theme_color": "#0d3b3a",
   "icons": [
     {
-      "src": "icon.svg",
-      "sizes": "any",
-      "type": "image/svg+xml",
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "icon.svg",
-      "sizes": "any",
-      "type": "image/svg+xml",
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
       "purpose": "maskable"
     }
   ]
