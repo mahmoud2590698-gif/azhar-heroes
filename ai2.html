@@ -660,8 +660,8 @@ function actions(a,el){var d=el.dataset;switch(a){
  case"printrep":window.print();break;
  case"explgo":S.expl.n=+d.i;vExpl();break;
  case"explreplay":S.expl.n=0;S.expl.auto=true;vExpl();break;
- case"exgood":toast("برافو! كمّل");explEnd();break;
- case"exbad":{ensureP();var ekX=S.expl.key;P.unc[ekX]=(P.unc[ekX]||0)+1;P.tw=P.tw||{};P.tw[ekX]=2;saveAll();toast("ولا يهمك، هنراجعها تاني. جرّب 'تمرّن على الموضوع'.");break}
+ case"exgood":toast("أحسنت! أكمل");explEnd();break;
+ case"exbad":{ensureP();var ekX=S.expl.key;P.unc[ekX]=(P.unc[ekX]||0)+1;P.tw=P.tw||{};P.tw[ekX]=2;saveAll();toast("لا بأس، سنراجعها معًا مرة أخرى. جرّب 'تمرّن على الموضوع'.");break}
  case"ayrep":{var csX=(d.c||"").split(","),rrX=[];for(var riX=0;riX<3;riX++)rrX=rrX.concat(csX);ayPlay(rrX);break}
  case"how":{var hs=S.sess,hq=hs.list[hs.i];if(hs.answered)break;clearInterval(S.tick);S.expl={key:"how|"+hq.id,topic:"إزاي نحل السؤال ده",subject:hq.puzzle?"ألغاز":hq.subject,qs:[hq],how:true,n:0,auto:true};S.screen="expl";go();break}
  case"topics":S.screen="topics";go();break;
