@@ -235,7 +235,7 @@ function showPicker(){
   ps.forEach(function(p){
     var b=document.createElement("button");b.type="button";b.className="btn ghost";b.style.minHeight="66px";b.style.flex="1 1 200px";
     b.innerHTML="<span style='font-size:26px'>"+(p.avatar||"🌟")+"</span> <b>"+p.name+"</b><br><small>"+GRADES[p.grade]+(p.grade>=7?(p.track==="azhar"?" · 🏛️ أزهر":p.track==="general"?" · 🏫 عام":""):"")+"</small>";
-    b.onclick=function(){setActiveId(p.id);enterProfile(p)};
+    b.onclick=function(){setActiveId(p.id);try{sessionStorage.setItem("mw_session_pid",p.id)}catch(e){}enterProfile(p)};
     list.appendChild(b);
   });
   $("pickerCard").scrollIntoView({behavior:"smooth"});
