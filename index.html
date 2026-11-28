@@ -205,6 +205,23 @@ function ageWord(a){return a===1?"سنة واحدة":a===2?"سنتان":a<=10?ar
 function $(id){return document.getElementById(id)}
 function loadProfiles(){try{return JSON.parse(localStorage.getItem(PKEY)||"[]")}catch(e){return[]}}
 function saveProfiles(ps){try{localStorage.setItem(PKEY,JSON.stringify(ps))}catch(e){}}
+var HERO_HIT_URL="https://abacus.jasoncameron.dev/hit/abtal-almostaqbal-2026/heroes";
+var __heroBusy=false,__heroRetries=0;
+function heroEnsureAll(cb){
+  if(__heroBusy){if(__heroRetries<30){__heroRetries++;setTimeout(function(){heroEnsureAll(cb)},500)}else if(cb)cb();return}
+  var ps=loadProfiles(),missing=[];
+  for(var i=0;i<ps.length;i++)if(!ps[i].heroNo)missing.push(ps[i].id);
+  if(!missing.length){__heroRetries=0;if(cb)cb();return}
+  __heroBusy=true;
+  (function next(){
+    if(!missing.length){__heroBusy=false;__heroRetries=0;if(cb)cb();return}
+    var id=missing.shift();
+    fetch(HERO_HIT_URL,{cache:"no-store"}).then(function(r){return r.json()}).then(function(d){
+      if(d&&d.value){var ps2=loadProfiles();for(var j=0;j<ps2.length;j++)if(ps2[j].id===id&&!ps2[j].heroNo)ps2[j].heroNo=d.value;saveProfiles(ps2)}
+      next();
+    }).catch(function(){__heroBusy=false;if(cb)cb()});
+  })();
+}
 function getActiveId(){try{return localStorage.getItem(AKEY)||""}catch(e){return""}}
 function setActiveId(id){try{if(id)localStorage.setItem(AKEY,id);else localStorage.removeItem(AKEY)}catch(e){}}
 function profById(id){var ps=loadProfiles();for(var i=0;i<ps.length;i++)if(ps[i].id===id)return ps[i];return null}
@@ -234,7 +251,7 @@ function showPicker(){
   var list=$("pickerList");list.innerHTML="";
   ps.forEach(function(p){
     var b=document.createElement("button");b.type="button";b.className="btn ghost";b.style.minHeight="66px";b.style.flex="1 1 200px";
-    b.innerHTML="<span style='font-size:26px'>"+(p.avatar||"🌟")+"</span> <b>"+p.name+"</b><br><small>"+GRADES[p.grade]+(p.grade>=7?(p.track==="azhar"?" · 🏛️ أزهر":p.track==="general"?" · 🏫 عام":""):"")+"</small>";
+    b.innerHTML="<span style='font-size:26px'>"+(p.avatar||"🌟")+"</span> <b>"+p.name+"</b>"+(p.heroNo?"<br><small>🔢 رقم البطل "+arNum(p.heroNo)+"</small>":"")+"<br><small>"+GRADES[p.grade]+(p.grade>=7?(p.track==="azhar"?" · 🏛️ أزهر":p.track==="general"?" · 🏫 عام":""):"")+"</small>";
     b.onclick=function(){setActiveId(p.id);try{sessionStorage.setItem("mw_session_pid",p.id)}catch(e){}enterProfile(p)};
     list.appendChild(b);
   });
@@ -280,7 +297,7 @@ $("profileForm").addEventListener("submit",function(ev){
   if(editingId){for(var i=0;i<ps.length;i++)if(ps[i].id===editingId){p=ps[i];break}}
   if(p){p.name=name;p.age=age;p.gender=gender;p.grade=grade;p.avatar=avatar;p.fav=fav;p.track=track}
   else{p={id:"p"+Date.now().toString(36),name:name,age:age,gender:gender,grade:grade,avatar:avatar,fav:fav,track:track};ps.push(p)}
-  saveProfiles(ps);setActiveId(p.id);editingId=null;
+  saveProfiles(ps);setActiveId(p.id);editingId=null;heroEnsureAll();
   enterProfile(p);
 });
 function showWelcome(c){
@@ -382,6 +399,7 @@ $("btnHome").onclick=home;
   buildSections();
   var ps=loadProfiles();
   if(ps.length){showPicker()}else{$("profileForm").classList.remove("hidden")}
+  heroEnsureAll(function(){try{if(!$("pickerCard").classList.contains("hidden"))showPicker()}catch(e){}});
 })();
 </script>
 <script>if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js").catch(function(){})}</script>
