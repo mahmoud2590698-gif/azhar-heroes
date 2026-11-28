@@ -1032,7 +1032,7 @@ try{cloudSync()}catch(e){}
     var h = top() +
       '<div class="card"><h2>📋 قاعدة فاتتك يا ' + hero() + ' — نراجعها سوا</h2>' +
       '<p style="font-size:1.15em"><b>' + escT(d.r) + "</b></p>" +
-      '<div class="wb" style="white-space:pre-line;background:#fffdf5;border:1px solid #f0e2b6;border-radius:10px;padding:12px">' + escT(expOf(id)) + "</div>" +
+      '<div class="wb" style="white-space:pre-line;background:#fffdf5;border:1px solid #f0e2b6;border-radius:10px;padding:12px">' + escT(wbResolve(expOf(id), id)) + "</div>" +
       "<p>ركّز في الشرح كويس، وبعدين هسألك سؤال صغير على نفس القاعدة.</p>" +
       '<button class="btn" id="mstGo">فهمت، جرّبني ✏️</button></div>';
     renderHtml(h);
