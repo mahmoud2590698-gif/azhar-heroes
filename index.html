@@ -72,8 +72,8 @@ input:focus,select:focus{border-color:#1a7a6d}
   <p class="sub">لعبة الأسئلة الكبيرة بسلم المليون — لكل طفل ملفه الخاص وتقدمه لوحده<br>رياض أطفال • ابتدائي • إعدادي — الترم الأول ٢٠٢٦ / ٢٠٢٧</p>
 
   <div class="card hidden" id="pickerCard">
-    <h2>👋 مين هيلعب النهاردة؟</h2>
-    <p class="hint">كل لاعب له ملفه الخاص وتقدمه محفوظ لوحده — محدش بيكمّل مكان حد ولا بيشوف تقدم غيره.</p>
+    <h2>👋 مَن سيلعب اليوم؟</h2>
+    <p class="hint">لكل لاعب ملفّه الخاص، وتقدّمه محفوظ له وحده؛ فلا يكمل أحد مكان أحد، ولا يطّلع أحد على تقدّم غيره.</p>
     <div class="avs" id="pickerList" style="gap:12px"></div>
     <div class="row" style="margin-top:14px">
       <button class="btn gold" id="btnNewPlayer" type="button" style="margin-top:0;width:auto">➕ لاعب جديد</button>
@@ -84,7 +84,7 @@ input:focus,select:focus{border-color:#1a7a6d}
     <h2>👋 لاعب جديد؟ عرّفنا بنفسك</h2>
     <p class="hint">اكتب اسمك وسنّك واختر صفّك، وسنرحّب بك ترحيبًا خاصًا ونضبط لك اللعبة على مقاسك.</p>
 
-    <label for="fName">اسمك إيه؟</label>
+    <label for="fName">ما اسمك؟</label>
     <input type="text" id="fName" maxlength="20" autocomplete="off" placeholder="مثال: أحمد">
 
     <label for="fAge">عندك كام سنة؟</label>
@@ -116,12 +116,12 @@ input:focus,select:focus{border-color:#1a7a6d}
 <div style="margin-top:12px"><a href="kg.html" style="display:flex;align-items:center;gap:12px;background:linear-gradient(135deg,#ff5e9c,#ff8fb8);color:#fff;border-radius:18px;padding:14px 18px;text-decoration:none;box-shadow:0 8px 20px rgba(255,94,156,.35)"><span style="font-size:36px">🌸</span><span><b style="font-size:20px">رياض الأطفال — كلماتي الأولى</b><br><small>حروف وكلمات بالحركات وأرقام وألوان وأشكال — لعب بصري من غير صوت، وبصورة طفلك</small></span></a></div>
 
     <div id="trackRow" class="hidden">
-      <label>أنت طالب إيه؟ (للإعدادي بس)</label>
+      <label>ما مسارك الدراسي؟ (للإعدادي فقط)</label>
       <div class="pills" role="radiogroup" aria-label="المسار الدراسي">
         <label class="pill"><input type="radio" name="track" value="azhar" checked><span>🏛️ أزهر — الباقة الكاملة</span></label>
         <label class="pill"><input type="radio" name="track" value="general"><span>🏫 عام — المواد المشتركة</span></label>
       </div>
-      <p class="hint" style="margin-top:6px">طالب الأزهر هيلاقي جوه صفه «ركن طلاب الأزهر»: القرآن والمواد الشرعية والعربية في مكان منفصل، فوق المواد المشتركة. وطالب العام هيلاقي المواد المشتركة بس.</p>
+      <p class="hint" style="margin-top:6px">سيجد طالب الأزهر داخل صفّه «ركن طلاب الأزهر»: القرآن والمواد الشرعية والعربية في مكان منفصل، فوق المواد المشتركة. وسيجد طالب العام المواد المشتركة فقط.</p>
     </div>
 
     <label>اختار صورتك</label>
@@ -141,7 +141,7 @@ input:focus,select:focus{border-color:#1a7a6d}
     </select>
 
     <div class="err" id="formErr" role="alert"></div>
-    <button class="btn gold" type="submit">🎉 يلا، رحّبوا بيا!</button>
+    <button class="btn gold" type="submit">🎉 هيّا بنا نبدأ!</button>
   </form>
 
   <div class="card hidden" id="welcome">
@@ -161,7 +161,7 @@ input:focus,select:focus{border-color:#1a7a6d}
 
   <div class="card hidden" id="sectionsCard">
     <h2>📚 أقسام اللعبة</h2>
-    <p class="hint">كل قسم لوحده، وتقدمك في كل صف محفوظ باسمك أنت بس.</p>
+    <p class="hint">كل قسم مستقل، وتقدّمك في كل صف محفوظ باسمك أنت وحدك.</p>
     <div id="visitorLine" style="margin:14px 0 4px;background:linear-gradient(180deg,#fffdf4,#ffeec2);border:2px solid #ffd54a;border-radius:20px;padding:14px 16px;text-align:center;box-shadow:0 6px 16px rgba(255,180,0,.18)"><div style="font-size:17px">👋 أهلًا وسهلًا بك في «أبطال المستقبل»</div><div style="font-size:21px;margin:6px 0">🎉 <b>أنت الزائر رقم <span id="visitorNo">…</span></b></div><div id="visitorTotalRow" style="font-size:15px;color:#7a5b00">🌟 عدد زوار أبطال المستقبل حتى الآن: <b><span id="visitorTotal">…</span></b></div><div style="font-size:13.5px;color:#8a6d1a;margin-top:4px">رقمك محفوظ عندنا — زورنا كل يوم وشاهد العدد يكبر وأنت تكبر معه في العلم!</div></div>
     <h3 style="margin:16px 0 8px">🌸 رياض الأطفال</h3>
     <a href="kg.html" style="display:flex;align-items:center;gap:12px;background:linear-gradient(135deg,#ff5e9c,#ff8fb8);color:#fff;border-radius:18px;padding:14px 18px;text-decoration:none;box-shadow:0 8px 20px rgba(255,94,156,.35)"><span style="font-size:36px">🌸</span><span><b style="font-size:20px">رياض الأطفال — كلماتي الأولى</b><br><small>حروف وكلمات وعوالم لعب بصرية — قسم مستقل للأطفال الصغيرين</small></span></a>
@@ -169,7 +169,7 @@ input:focus,select:focus{border-color:#1a7a6d}
     <div class="grades" id="secPrim"></div>
     <h3 style="margin:20px 0 8px">📘 المرحلة الإعدادية</h3>
     <div class="grades" id="secPrep"></div>
-    <p class="hint" style="margin-top:8px">في الإعدادي: طالب الأزهر بيوصله «ركن طلاب الأزهر» جوه صفه (القرآن والشرعي والعربي في مكان منفصل) مع المواد المشتركة — الباقة الكاملة. وطالب العام بيلعب المواد المشتركة بس.</p>
+    <p class="hint" style="margin-top:8px">في الإعدادي: يصل طالبَ الأزهر «ركن طلاب الأزهر» داخل صفّه (القرآن والشرعي والعربي في مكان منفصل) مع المواد المشتركة — الباقة الكاملة. ويلعب طالب العام المواد المشتركة فقط.</p>
     <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:14px"><button class="btn ghost" id="btnIdeas" type="button" style="font-size:13px;padding:8px 16px">💡 سجّل اهتماماتك بتعليم أولادك — لنوفّرها لك</button><button class="btn ghost" id="btnGuide" type="button" style="font-size:13px;padding:8px 16px">🎓 دليل الخريج الجديد لسوق العمل</button></div>
     <div id="ideasCard" class="hidden" style="margin-top:12px;border:2px solid #7cb342;border-radius:16px;padding:14px;background:#f6fbf0;text-align:right"><b>💡 اهتماماتك ومقترحاتك لتعليم أولادك</b><p class="hint" style="margin:6px 0 10px">اكتب فكرتك أو مقترحك — أو سجّله بصوتك — وسيُحفظ في سجل اقتراحات «أبطال المستقبل».</p><input id="ideaName" type="text" placeholder="الاسم (اختياري)" style="width:100%;padding:9px;border:1px solid #bbb;border-radius:10px;margin-bottom:8px;font-family:inherit"><textarea id="ideaText" rows="3" placeholder="اكتب اهتمامك أو فكرتك أو مقترحك هنا…" style="width:100%;padding:9px;border:1px solid #bbb;border-radius:10px;font-family:inherit"></textarea><div class="row" style="margin-top:8px;gap:8px;flex-wrap:wrap"><button class="btn ghost" id="btnRec" type="button">🎙️ سجّل بصوتك</button><button class="btn" id="btnSaveIdea" type="button">حفظ الاقتراح</button></div><audio id="ideaAudio" controls class="hidden" style="width:100%;margin-top:8px"></audio><p class="hint" id="ideaStatus" style="margin-top:8px"></p></div>
     <div class="hidden" id="guideCard" style="margin-top:12px;border:2px dashed #90caf9;border-radius:14px;padding:12px 14px;text-align:start"><h3 style="margin:4px 0 8px;text-align:center">🎓 دليل الخريج الجديد لسوق العمل</h3><p class="hint" style="text-align:center">خطوات عملية ومجرّبة — من يوم التخرج لحد أول ترقية بإذن الله.</p><div style="max-height:55vh;overflow:auto;padding-inline-end:4px"><h4 style="margin:14px 0 6px;color:#0d47a1">١) اعرف اتجاهك قبل ما تدوّر</h4><ul style="margin:0;padding-inline-start:20px;line-height:1.8"><li style="margin:4px 0">حدّد مجالين أو ثلاثة قريبة من تخصصك ومهاراتك، وركّز بحثك فيهم بدل التشتّت.</li><li style="margin:4px 0">اعرف الفرق بين «وظيفة» تشغلّك دلوقتي و«مسار مهني» يبنيك على المدى الطويل.</li><li style="margin:4px 0">اسأل أهل الخبرة في مجالك عن طبيعة الشغل الحقيقية ومتطلباته — نصيحة واحدة منهم تختصر عليك شهورًا.</li></ul><h4 style="margin:14px 0 6px;color:#0d47a1">٢) سيرة ذاتية تشدّ العين</h4><ul style="margin:0;padding-inline-start:20px;line-height:1.8"><li style="margin:4px 0">صفحة أو صفحتان كحد أقصى، وابدأ بملخص مهني من سطرين أو ثلاثة يلخّص قيمتك.</li><li style="margin:4px 0">للخريج الجديد: مشاريع التخرج والتدريبات والأنشطة أهم من المعدل وحده — اعرضها بإنجازات واضحة وأرقام كل ما أمكن.</li><li style="margin:4px 0">خصّص سيرتك لكل وظيفة: استخدم نفس كلمات الإعلان المهمة؛ فكثير من الشركات تفرز السير آليًا (ATS).</li><li style="margin:4px 0">احفظها PDF وباسم مهني مثل: اسمك – المسمى الوظيفي.</li></ul><h4 style="margin:14px 0 6px;color:#0d47a1">٣) حضورك الرقمي</h4><ul style="margin:0;padding-inline-start:20px;line-height:1.8"><li style="margin:4px 0">حساب لينكدإن كامل: صورة مهنية، عنوان واضح فيه تخصصك، نبذة قصيرة، ومهارات موثقة بمشاريعك.</li><li style="margin:4px 0">راجع حساباتك العامة على مواقع التواصل — مسؤول التوظيف غالبًا هيشوفها.</li><li style="margin:4px 0">بريد إلكتروني مهني باسمك الحقيقي للمراسلات الرسمية.</li></ul><h4 style="margin:14px 0 6px;color:#0d47a1">٤) فين تدوّر على شغل؟</h4><ul style="margin:0;padding-inline-start:20px;line-height:1.8"><li style="margin:4px 0">منصات التوظيف: لينكدإن، وظّف، بيت.كوم، إنديد — فعّل التنبيهات اليومية لمجالك.</li><li style="margin:4px 0">مواقع الشركات نفسها وصفحاتها الرسمية؛ كثير من الوظائف لا تُنشر في المنصات.</li><li style="margin:4px 0">الترشيحات من المعارف والزملاء: أقوى قناة توظيف على الإطلاق — أخبر من حولك أنك تبحث.</li><li style="margin:4px 0">لو الخبرة صفر: التدريب المدروس باب الوظيفة الأول؛ اختر تدريبًا يعلّمك مهارة حقيقية لا مجرد شهادة.</li></ul><h4 style="margin:14px 0 6px;color:#0d47a1">٥) المقابلة الشخصية</h4><ul style="margin:0;padding-inline-start:20px;line-height:1.8"><li style="margin:4px 0">ادرس الشركة ومجالها قبل المقابلة، وجهّز إجابة «عرّف بنفسك» مركزة في دقيقتين.</li><li style="margin:4px 0">للأسئلة السلوكية استخدم طريقة STAR: موقف، مهمة، تصرّف، نتيجة — بأمثلة من مشاريعك وتدريباتك.</li><li style="margin:4px 0">في نهاية المقابلة اسأل أسئلة ذكية عن الفريق وطبيعة المهام وفرص التطور.</li><li style="margin:4px 0">رسالة شكر قصيرة بعد المقابلة تترك انطباعًا محترفًا.</li></ul><h4 style="margin:14px 0 6px;color:#0d47a1">٦) أول ٩٠ يوم في الشغل</h4><ul style="margin:0;padding-inline-start:20px;line-height:1.8"><li style="margin:4px 0">اسمع أكثر مما تتكلم، ودوّن ملاحظاتك، واسأل بذكاء بعد ما تحاول بنفسك.</li><li style="margin:4px 0">التزم بالمواعيد وأنجز المهام الصغيرة بدقة أولًا — الثقة تُبنى بالتسليمات الصغيرة المتكررة.</li><li style="margin:4px 0">ابنِ علاقات طيبة مع فريقك؛ الشغل الجماعي نصف النجاح.</li></ul><h4 style="margin:14px 0 6px;color:#0d47a1">٧) مهارات تصنع الفرق</h4><ul style="margin:0;padding-inline-start:20px;line-height:1.8"><li style="margin:4px 0">التواصل والعرض بثقة، واللغة الإنجليزية — استثمارها يفتح أبوابًا لا تُفتح بغيرها.</li><li style="margin:4px 0">إكسل وأدوات تخصصك الأساسية، والتعلم الذاتي المستمر: ساعة أسبوعيًا لمهارة جديدة تصنع فارقًا ضخمًا في سنة.</li><li style="margin:4px 0">إدارة الوقت وتحديد الأولويات من أول يوم.</li></ul><h4 style="margin:14px 0 6px;color:#0d47a1">٨) أخطاء شائعة — تجنّبها</h4><ul style="margin:0;padding-inline-start:20px;line-height:1.8"><li style="margin:4px 0">التقديم العشوائي على كل إعلان من غير ما تقرأ المتطلبات.</li><li style="margin:4px 0">الاستسلام من أول رفض؛ الرفض جزء طبيعي من الرحلة حتى عند المتفوقين.</li><li style="margin:4px 0">مقارنة نفسك بزملائك — لكل واحد توقيته ومساره.</li><li style="margin:4px 0">إهمال تطوير نفسك أثناء انتظار الوظيفة؛ فترة البحث نفسها فرصة للتعلم.</li></ul><p style="margin:14px 0 4px;line-height:1.9">🌟 <b>كلمة أخيرة:</b> أول وظيفة ليست الأخيرة ولا الأهم؛ الأهم أن تبدأ بداية صحيحة وتتعلّم كل يوم. بالتوفيق يا بطل المستقبل!</p></div></div>
@@ -185,7 +185,7 @@ input:focus,select:focus{border-color:#1a7a6d}
     </div>
   </div>
 
-  <div class="foot">شغّال بدون إنترنت • كل لاعب تقدمه محفوظ لوحده على جهازك ومحدش بيكمّل مكان حد<br>أبطال المستقبل — نسخة تعليمية: رياض أطفال وابتدائي وإعدادي وفق آخر منهج للترم الأول ٢٠٢٦ / ٢٠٢٧</div>
+  <div class="foot">يعمل دون إنترنت • تقدّم كل لاعب محفوظ له وحده على جهازك، ولا يكمل أحد مكان أحد<br>أبطال المستقبل — نسخة تعليمية: رياض أطفال وابتدائي وإعدادي وفق آخر منهج للترم الأول ٢٠٢٦ / ٢٠٢٧</div>
 </div>
 
 <div id="app"></div>
@@ -271,8 +271,8 @@ $("profileForm").addEventListener("submit",function(ev){
   var err=$("formErr");
   function fail(m){err.textContent=m;err.style.display="block";err.scrollIntoView({behavior:"smooth",block:"center"})}
   if(name.length<2)return fail("اكتب اسمك الأول يا بطل (حرفين على الأقل).");
-  if(!age)return fail("اختار عندك كام سنة.");
-  if(!gradeEl)return fail("اختار صفّك الدراسي عشان نظبط لك الأسئلة.");
+  if(!age)return fail("اختر عمرك من القائمة.");
+  if(!gradeEl)return fail("اختر صفّك الدراسي لنضبط لك الأسئلة.");
   err.style.display="none";
   var grade=+gradeEl.value;
   var track=grade>=7?((document.querySelector('input[name=track]:checked')||{}).value||"azhar"):null;
@@ -359,7 +359,7 @@ $("btnSaveIdea").onclick=function(){
  if(!tx&&!__ideaAudioB64){$("ideaStatus").textContent="اكتب مقترحك أو سجّله بصوتك الأول — إحنا متحمسين نسمعك 😊";return}
  var arr=[];try{arr=JSON.parse(localStorage.getItem("mw_parent_ideas_v1")||"[]")}catch(e){arr=[]}
  arr.push({name:$("ideaName").value.trim(),text:tx,audio:__ideaAudioB64,ts:Date.now()});
- try{localStorage.setItem("mw_parent_ideas_v1",JSON.stringify(arr))}catch(e){$("ideaStatus").textContent="المساحة مليانة شوية — جرّب تكتب مقترحك نصًا دلوقتي 🙏";return}
+ try{localStorage.setItem("mw_parent_ideas_v1",JSON.stringify(arr))}catch(e){$("ideaStatus").textContent="المساحة ممتلئة قليلًا — جرّب أن تكتب مقترحك نصًا الآن 🙏";return}
  $("ideaText").value="";__ideaAudioB64="";$("ideaAudio").classList.add("hidden");
  $("ideaStatus").textContent=(function(){var em="👍",all=tx+" "+$("ideaName").value;if(/شكر/.test(all))em="❤️";else if(/خط عربي|رسم|فن|تلوين|ألوان|الوان/.test(all))em="🎨";else if(/قرآن|قران|سورة|حفظ|حديث|تجويد/.test(all))em="📖";else if(/رياضة|كرة قدم|كوره|لعب|سباحة|جري/.test(all))em="⚽";else if(/إنجليز|انجليز|لغة|لغات/.test(all))em="🔤";else if(/كمبيوتر|ذكاء|برمجة|روبوت|تكنولوجيا/.test(all))em="🤖";else if(/مشكلة|لا يعمل|خطأ|عطل|بطيء/.test(all))em="🛠️";return em})()+" رسالتك ومقترحك محل ثقة، ولدينا اهتمام بكل ما يخص أبناءك بالمستقبل.";
 };
