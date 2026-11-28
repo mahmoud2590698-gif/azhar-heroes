@@ -687,7 +687,49 @@ function actions(a,el){var d=el.dataset;switch(a){
 document.addEventListener("click",function(e){var el=e.target.closest&&e.target.closest("[data-a]");var app=$("#app");if(!el||!app||!app.contains(el))return;actions(el.dataset.a,el)});
 document.addEventListener("keydown",function(e){if(!$("#app"))return;if(S.screen==="expl"&&S.expl&&document.activeElement.tagName!=="INPUT"){if(e.key==="ArrowLeft"){actions("explnext",{dataset:{}});e.preventDefault()}else if(e.key==="ArrowRight"){actions("explprev",{dataset:{}});e.preventDefault()}}if(S.screen==="q"&&S.sess){var s=S.sess;if(/^[1-4]$/.test(e.key)&&!s.answered&&document.activeElement.tagName!=="INPUT"){var c=document.querySelectorAll(".choice")[+e.key-1];if(c){c.click();e.preventDefault()}}else if(e.key==="Enter"&&s.answered){var nx=document.querySelector('#fb [data-a="next"]');if(nx&&document.activeElement!==nx){nx.click();e.preventDefault()}}}});
 document.addEventListener("visibilitychange",function(){if(document.hidden&&P&&S.sess&&S.screen==="q"){saveSess();pushP(P)}});
-S.screen="login";__autoLogin();go();
+/* ==== identity gate (gate1): on a shared device, ask who is playing before any auto-login ==== */
+var __MW_GATE=null;
+(function(){
+  var ps=null,sp=null,ap=null;
+  try{ps=JSON.parse(localStorage.getItem("mw_profiles_v1")||"[]")}catch(e){ps=null}
+  if(!ps||ps.length<2)return;
+  try{sp=sessionStorage.getItem("mw_session_pid")}catch(e){return}
+  try{ap=localStorage.getItem("mw_active_v1")||""}catch(e){ap=""}
+  if(sp!==ap)window.__MW_GATE=ps;
+})();
+function __mwGate(){
+  var ps=window.__MW_GATE||[];
+  var GRADES={1:"الصف الأول الابتدائي",2:"الصف الثاني الابتدائي",3:"الصف الثالث الابتدائي",4:"الصف الرابع الابتدائي",5:"الصف الخامس الابتدائي",6:"الصف السادس الابتدائي",7:"الصف الأول الإعدادي",8:"الصف الثاني الإعدادي",9:"الصف الثالث الإعدادي"};
+  var ov=document.createElement("div");
+  ov.id="mwGate";
+  ov.setAttribute("style","position:fixed;inset:0;z-index:99998;background:linear-gradient(160deg,#fff8e1,#ffe0b2);display:flex;align-items:center;justify-content:center;padding:16px;overflow:auto;font-family:inherit");
+  var box=document.createElement("div");
+  box.setAttribute("style","background:#ffffff;border-radius:24px;box-shadow:0 10px 30px rgba(0,0,0,.25);padding:24px 20px;max-width:430px;width:100%;text-align:center");
+  var h=document.createElement("div");
+  h.setAttribute("style","font-size:26px;font-weight:bold;color:#4e342e;margin-bottom:6px");
+  h.textContent="👋 مين هيلعب النهاردة؟";
+  box.appendChild(h);
+  var sub=document.createElement("div");
+  sub.setAttribute("style","font-size:15px;color:#6d4c41;margin-bottom:14px");
+  sub.textContent="اختار اسمك عشان تلعب بتقدّمك أنت بس 🌟";
+  box.appendChild(sub);
+  for(var i=0;i<ps.length;i++){(function(p){
+    var b=document.createElement("button");
+    b.type="button";
+    b.setAttribute("style","display:block;width:100%;margin:8px 0;padding:14px 12px;border:none;border-radius:18px;background:linear-gradient(135deg,#ffb74d,#ff9800);color:#ffffff;font-size:20px;font-weight:bold;cursor:pointer;box-shadow:0 4px 10px rgba(0,0,0,.15)");
+    b.textContent=(p.avatar||"🌟")+" "+p.name+(p.grade&&GRADES[p.grade]?" · "+GRADES[p.grade]:"");
+    b.onclick=function(){
+      try{localStorage.setItem("mw_active_v1",p.id)}catch(e){}
+      try{sessionStorage.setItem("mw_session_pid",p.id)}catch(e){}
+      location.reload();
+    };
+    box.appendChild(b);
+  })(ps[i])}
+  ov.appendChild(box);
+  document.body.appendChild(ov);
+}
+/* ==== end identity gate ==== */
+S.screen="login";if(window.__MW_GATE){__mwGate()}else{__autoLogin();go()}
 window.__test={allTopics:allTopics,tkey:tkey,tStatus:tStatus,dailyPick:dailyPick,pickQs:pickQs,today:today,CLIPS:CLIPS,go:go,AYAH:AYAH,EXPL:EXPL,BANK:function(){return BANK},BYID:BYID,GEN:GEN,GEN_ORDER:GEN_ORDER,HEALTH:HEALTH,S:S,mem:function(){return mem},P:function(){return P},scoreFor:scoreFor,leitnerWrong:leitnerWrong,leitnerRight:leitnerRight,newProfile:newProfile,level:level,exportCode:exportCode,importCode:importCode,subjectList:subjectList,subjCount:subjCount,hash:hash,DLV:function(){return DLV},makePuzzle:makePuzzle,pickQs:pickQs,migrate:migrate,streakDays:streakDays,normSubj:normSubj,badgeOk:badgeOk,CFG:CFG};
 
 
