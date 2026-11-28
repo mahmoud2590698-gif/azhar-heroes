@@ -321,8 +321,8 @@ function showWelcome(c){
   $("wAv").textContent=c.avatar||"🦁";
   $("wTitle").textContent="أهلًا يا "+c.name+"! 🎉";
   $("wLine1").textContent="أهلًا وسهلًا بك يا "+who+"! ملفك الخاص جاهز، وتقدّمك محفوظ باسمك أنت فقط.";
-  $("wCard").innerHTML="⭐ <b>الاسم:</b> "+c.name+"<br>🎂 <b>السن:</b> عندك "+ageWord(c.age)+"<br>🎓 <b>الصف:</b> "+GRADES[c.grade]+(c.grade>=7?("<br>🏛️ <b>المسار:</b> "+(c.track==="general"?"عام — المواد المشتركة":"أزهر — الباقة الكاملة مع ركن طلاب الأزهر")):"")+"<br>📚 <b>أسئلة صفك:</b> "+arNum(COUNTS[c.grade])+" سؤالًا ولغزًا"+(c.fav?"<br>❤️ <b>مادتك المفضلة:</b> "+c.fav:"");
-  $("wTip").textContent=c.grade>=7?"أنت "+verb+" لتحدي المليون الحقيقي: سلّم جوائز وأسئلة أعمق واستعداد للامتحانات.":c.age<=8?"في سنك الجميل ده هنتعلم واحنا بنلعب، وكل إجابة صح هتقرّبك من المليون!":c.age<=10?"أنت "+verb+" لتحديات أكبر: ألغاز أقوى وأسئلة أعمق في كل مواد الترم الأول.":"أنت من كبار الابتدائي و"+(c.gender==="g"?"قدّ":"قدّ")+" المسؤولية: أسئلة بمستوى الأبطال واستعداد حقيقي للامتحانات.";
+  $("wCard").innerHTML="⭐ <b>الاسم:</b> "+c.name+"<br>🎂 <b>السن:</b> عمرك "+ageWord(c.age)+"<br>🎓 <b>الصف:</b> "+GRADES[c.grade]+(c.grade>=7?("<br>🏛️ <b>المسار:</b> "+(c.track==="general"?"عام — المواد المشتركة":"أزهر — الباقة الكاملة مع ركن طلاب الأزهر")):"")+"<br>📚 <b>أسئلة صفك:</b> "+arNum(COUNTS[c.grade])+" سؤالًا ولغزًا"+(c.fav?"<br>❤️ <b>مادتك المفضلة:</b> "+c.fav:"");
+  $("wTip").textContent=c.grade>=7?"أنت "+verb+" لتحدي المليون الحقيقي: سلّم جوائز وأسئلة أعمق واستعداد للامتحانات.":c.age<=8?"في عمرك الجميل سنتعلّم ونحن نلعب، وكل إجابة صحيحة ستقرّبك من المليون!":c.age<=10?"أنت "+verb+" لتحديات أكبر: ألغاز أقوى وأسئلة أعمق في كل مواد الترم الأول.":"أنت من كبار الابتدائي و"+(c.gender==="g"?"قدّ":"قدّ")+" المسؤولية: أسئلة بمستوى الأبطال واستعداد حقيقي للامتحانات.";
   var day=Math.floor((Date.now()-new Date(new Date().getFullYear(),0,0))/864e5);
   $("wQuote").textContent="💡 حكمة اليوم: "+QUOTES[day%QUOTES.length];
   $("btnStart").onclick=function(){openGrade(c.grade)};
@@ -385,7 +385,7 @@ $("btnRec").onclick=function(){
 };
 $("btnSaveIdea").onclick=function(){
  var tx=$("ideaText").value.trim();
- if(!tx&&!__ideaAudioB64){$("ideaStatus").textContent="اكتب مقترحك أو سجّله بصوتك الأول — إحنا متحمسين نسمعك 😊";return}
+ if(!tx&&!__ideaAudioB64){$("ideaStatus").textContent="اكتب مقترحك أو سجّله بصوتك أولًا — نحن متحمّسون لسماعك 😊";return}
  var arr=[];try{arr=JSON.parse(localStorage.getItem("mw_parent_ideas_v1")||"[]")}catch(e){arr=[]}
  arr.push({name:$("ideaName").value.trim(),text:tx,audio:__ideaAudioB64,ts:Date.now()});
  try{localStorage.setItem("mw_parent_ideas_v1",JSON.stringify(arr))}catch(e){$("ideaStatus").textContent="المساحة ممتلئة قليلًا — جرّب أن تكتب مقترحك نصًا الآن 🙏";return}
