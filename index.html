@@ -111,7 +111,7 @@ input:focus,select:focus{border-color:#1a7a6d}
       <label class="gcard"><input type="radio" name="grade" value="5">
         <span><span class="num">٥</span><b>الصف الخامس</b><small>500 سؤالًا<br>+ علوم ودراسات وتكنولوجيا</small></span></label>
       <label class="gcard"><input type="radio" name="grade" value="6">
-        <span><span class="num">٦</span><b>الصف السادس</b><small>600 سؤالًا<br>كل المواد + ألغاز قوية</small></span></label>       <label class="gcard"><input type="radio" name="grade" value="7">         <span><span class="num">٧</span><b>الصف الأول الإعدادي</b><small>1250 سؤالًا<br>مواد مشتركة + ركن طلاب الأزهر</small></span></label>       <label class="gcard"><input type="radio" name="grade" value="8">         <span><span class="num">٨</span><b>الصف الثاني الإعدادي</b><small>1250 سؤالًا<br>مواد مشتركة + ركن طلاب الأزهر</small></span></label>       <label class="gcard"><input type="radio" name="grade" value="9">         <span><span class="num">٩</span><b>الصف الثالث الإعدادي</b><small>2050 سؤالًا<br>مواد مشتركة + ركن طلاب الأزهر</small></span></label>
+        <span><span class="num">٦</span><b>الصف السادس</b><small>600 سؤالًا<br>كل المواد + ألغاز قوية</small></span></label>       <label class="gcard"><input type="radio" name="grade" value="7">         <span><span class="num">٧</span><b>الصف الأول الإعدادي</b><small>1250 سؤالًا<br>مواد مشتركة + ركن طلاب الأزهر</small></span></label>       <label class="gcard"><input type="radio" name="grade" value="8">         <span><span class="num">٨</span><b>الصف الثاني الإعدادي</b><small>1250 سؤالًا<br>مواد مشتركة + ركن طلاب الأزهر</small></span></label>       <label class="gcard"><input type="radio" name="grade" value="9">         <span><span class="num">٩</span><b>الصف الثالث الإعدادي</b><small>2200 سؤالًا<br>مواد مشتركة + ركن طلاب الأزهر</small></span></label>
     </div>
 <div style="margin-top:12px"><a href="kg.html" style="display:flex;align-items:center;gap:12px;background:linear-gradient(135deg,#ff5e9c,#ff8fb8);color:#fff;border-radius:18px;padding:14px 18px;text-decoration:none;box-shadow:0 8px 20px rgba(255,94,156,.35)"><span style="font-size:36px">🌸</span><span><b style="font-size:20px">رياض الأطفال — كلماتي الأولى</b><br><small>حروف وكلمات بالحركات وأرقام وألوان وأشكال — لعب بصري دون صوت، وبصورة طفلك</small></span></a></div>
 
@@ -227,7 +227,7 @@ var PKEY="mw_profiles_v1",AKEY="mw_active_v1";
 var QUOTES=["من جدّ وجد، ومن زرع حصد.","العلم في الصِّغَر كالنقش على الحجر.","خطوة صغيرة كل يوم تصنع بطلًا كبيرًا.","الأبطال لا يستسلمون أبدًا.","كل سؤال جديد يجعلك أقوى.","العلم نور والجهل ظلام.","من طلب العلا سهر الليالي.","بالعلم تُبنى الأمم وتُصنع الأحلام.","المحاولة الأولى بداية كل نجاح.","اليوم تتعلم، وغدًا تُعلّم.","همّة الأبطال تصنع المستحيل.","اقرأ، فكّر، جرّب… هكذا ينجح العلماء."];
 var AVATARS=["🦁","🐯","🦊","🐼","🦄","🐥","🚀","⚽","🌟","🦋"];
 var GRADES={1:"الصف الأول الابتدائي",2:"الصف الثاني الابتدائي",3:"الصف الثالث الابتدائي",4:"الصف الرابع الابتدائي",5:"الصف الخامس الابتدائي",6:"الصف السادس الابتدائي",7:"الصف الأول الإعدادي",8:"الصف الثاني الإعدادي",9:"الصف الثالث الإعدادي"};
-var COUNTS={1:300,2:300,3:400,4:500,5:500,6:600,7:1250,8:1250,9:2050};
+var COUNTS={1:300,2:300,3:400,4:500,5:500,6:600,7:1250,8:1250,9:2200};
 var editingId=null,pendingGrade=null;
 function arNum(n){return String(n).replace(/[0-9]/g,function(d){return "٠١٢٣٤٥٦٧٨٩"[d]})}
 function ageWord(a){return a===1?"سنة واحدة":a===2?"سنتان":a<=10?arNum(a)+" سنين":arNum(a)+" سنة"}
@@ -433,7 +433,7 @@ $("btnHome").onclick=home;
 </script>
 <script>if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js").catch(function(){})}</script>
 <script>
-window.__APP_VER__="22.35";
+window.__APP_VER__="22.36";
 (function(){try{if(sessionStorage.getItem("mw_upd")==="1")return;fetch("version.json?x="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){if(j&&j.v&&j.v!==window.__APP_VER__){sessionStorage.setItem("mw_upd","1");if(navigator.serviceWorker&&navigator.serviceWorker.getRegistration){navigator.serviceWorker.getRegistration().then(function(g){if(g){g.update()}})}setTimeout(function(){location.reload()},700)}}).catch(function(){})}catch(e){}})();
 </script>
 <style>/* friendly skin v22 index */
