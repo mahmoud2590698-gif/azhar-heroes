@@ -87,6 +87,42 @@
 .kid-root .cert{border:6px double var(--c2);padding:24px}
 @media print{.kid-root .btn,.kid-root .top,.kid-root .toast,.kid-root .row,.kid-root .seg{display:none!important}.kid-root{background:#fff}}
 </style>
+<style>/*PRO-V1-BEGIN*/
+/* ==== PRO UPGRADE v1 · طبقة التصميم الاحترافية الموحّدة (صفوف + ذكاء) ==== */
+.kid-root{--pro-btn:#b35400;--pro-btn-d:#8f4200;--pro-tag:#1e7a38;--pro-shadow:0 6px 18px rgba(20,50,90,.10),0 2px 0 rgba(20,50,90,.05)}
+.kid-root .top{background:linear-gradient(135deg,#1e6fd9,#155a9e)}
+.kid-root .card{box-shadow:var(--pro-shadow);border:1px solid #dbe7f5}
+.kid-root .btn{background:var(--pro-btn);box-shadow:0 4px 0 var(--pro-btn-d);transition:transform .12s,box-shadow .12s,background .15s,filter .15s}
+.kid-root .btn:active{box-shadow:0 1px 0 var(--pro-btn-d)}
+.kid-root .btn.alt{background:linear-gradient(180deg,#1e6fd9,#1a63c4);box-shadow:0 4px 0 #155a9e}
+.kid-root .btn.alt:active{box-shadow:0 1px 0 #155a9e}
+.kid-root .btn.ghost{background:var(--card);box-shadow:none}
+@media (hover:hover){.kid-root .btn:hover{filter:brightness(1.07)}.kid-root .choice:hover{border-color:var(--c1)}}
+.kid-root .tag{background:var(--pro-tag)}
+.kid-root .chip{min-height:44px;padding:6px 12px}
+.kid-root .seg button{min-height:44px}
+.kid-root .edots button{width:36px;height:36px;min-width:36px}
+.kid-root .avs button{min-width:44px;min-height:44px}
+.kid-root .btn.small{min-height:48px}
+.kid-root .wb-listen{min-height:44px;padding:8px 18px;display:inline-flex;align-items:center;gap:6px}
+.kid-root .wb-listen:focus-visible,.kid-root .seg button:focus-visible,.kid-root .edots button:focus-visible,.kid-root .avs button:focus-visible{outline:4px solid #000;outline-offset:2px}
+.kid-root #app>*{animation:proIn .22s ease both}
+@keyframes proIn{from{opacity:.4;transform:translateY(6px)}to{opacity:1;transform:none}}
+.kid-root .choice{transition:border-color .15s,background .15s,transform .1s}
+.kid-root .choice.ok{animation:proPop .3s ease}
+@keyframes proPop{40%{transform:scale(1.03)}}
+.kid-root .fb{animation:proUp .25s ease both}
+@keyframes proUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.kid-root .stars svg{animation:proStar .55s cubic-bezier(.2,1.6,.4,1) both}
+.kid-root .stars svg:nth-child(2){animation-delay:.15s}
+.kid-root .stars svg:nth-child(3){animation-delay:.3s}
+@keyframes proStar{from{opacity:0;transform:scale(.3) rotate(-30deg)}to{opacity:1;transform:none}}
+.kid-root .bar i{background:linear-gradient(90deg,#f08a00,#ffb020)}
+.kid-root .dots b{transition:transform .2s,background .2s}
+.kid-root .dots b.c{transform:scale(1.3)}
+.kid-root .badge{box-shadow:0 2px 8px rgba(180,140,0,.25)}
+@media (prefers-reduced-motion:reduce){.kid-root,.kid-root *{animation:none!important;transition:none!important}.kid-root .cf{display:none!important}}
+/*PRO-V1-END*/</style>
 </head>
 <body>
 <div class="kid-root" id="kroot" dir="rtl" lang="ar"><div id="app"></div></div>
@@ -848,5 +884,13 @@ try{window.addEventListener("online",function(){if(__want){__want=false;cloudSyn
 try{cloudSync()}catch(e){}
 })();
 </script>
+<script>/*PRO-V1-BEGIN*/
+/* ==== PRO UPGRADE v1 · سلوك: احترام تقليل حركة النظام ==== */
+(function(){try{window.__PRO={v:1};
+var mq=window.matchMedia?window.matchMedia("(prefers-reduced-motion: reduce)"):null;
+function rm(){if(mq&&mq.matches){var r=document.getElementById("kroot");if(r&&!r.classList.contains("nomo"))r.classList.add("nomo")}}
+rm();if(mq&&mq.addEventListener)mq.addEventListener("change",rm);
+}catch(e){}})();
+/*PRO-V1-END*/</script>
 </body>
 </html>
