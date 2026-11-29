@@ -183,14 +183,20 @@ function loadAll(){
     render();
   }).catch(function(){ heroes=[]; render(); });
 }
-try{
+function loginError(e){
+  var el=$("loginErr");
+  if(el){el.textContent="تعذّر تسجيل الدخول: "+((e&&(e.code||e.message))||e||"خطأ غير معروف");el.classList.remove("hidden")}
+  show("loginBox");
+}
+var __bootTries=0,__authSeen=false;
+function boot(){
+  if(!window.firebase){
+    if(++__bootTries>150){loginError({code:"network",message:"تعذّر تحميل مكتبات جوجل — تحقق من الاتصال ثم حدّث الصفحة"});return}
+    setTimeout(boot,100);return;
+  }
+  try{
   firebase.initializeApp(FB_CFG);
   var auth=firebase.auth();
-  function loginError(e){
-    var el=$("loginErr");
-    if(el){el.textContent="تعذّر تسجيل الدخول: "+((e&&(e.code||e.message))||e||"خطأ غير معروف");el.classList.remove("hidden")}
-    show("loginBox");
-  }
   $("btnLogin").addEventListener("click",function(){
     auth.signInWithRedirect(new firebase.auth.GoogleAuthProvider()).catch(loginError);
   });
@@ -206,6 +212,7 @@ try{
     });
   });
   auth.onAuthStateChanged(function(user){
+    __authSeen=true;
     if(!user){show("loginBox");return}
     if(user.email!==OWNER){
       show("deniedBox");
@@ -215,9 +222,12 @@ try{
     show("dash");
     loadAll();
   });
-}catch(e){
-  show("loginBox");
+    setTimeout(function(){if(!__authSeen)show("loginBox")},10000);
+  }catch(e){
+    show("loginBox");
+  }
 }
+boot();
 </script>
 </body>
 </html>
