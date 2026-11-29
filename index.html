@@ -65,6 +65,25 @@ input:focus,select:focus{border-color:#1a7a6d}
 .backcard{border:2px solid #ffd54a;background:#fffbe8}
 @media (prefers-reduced-motion: reduce){*{animation-duration:.001s!important;transition-duration:.001s!important}}
 </style>
+<style>/*PRO-V1-BEGIN*/
+/* ==== PRO UPGRADE v1 · الرئيسية ==== */
+#videoHide{width:44px!important;height:44px!important;font-size:16px!important}
+.btn{transition:transform .12s,box-shadow .12s,filter .15s}
+@media (hover:hover){.btn:hover{filter:brightness(1.07)}.pill span:hover,.avopt span:hover{border-color:#1a7a6d}}
+.card{animation:proIn .25s ease both}
+@keyframes proIn{from{opacity:.4;transform:translateY(6px)}to{opacity:1;transform:none}}
+.pro-ob{position:fixed;inset:0;z-index:60;background:rgba(6,32,33,.72);display:flex;align-items:center;justify-content:center;padding:18px}
+.pro-ob-card{background:#fff;color:#12312f;border-radius:26px;max-width:520px;width:100%;padding:26px 24px;text-align:center;box-shadow:0 24px 60px #0009;animation:proIn .3s ease both}
+.pro-ob-card .pro-ob-art{font-size:64px;line-height:1.2}
+.pro-ob-card h2{margin:8px 0 6px;font-size:26px}
+.pro-ob-card p{font-size:17px;line-height:1.9;color:#33524e;margin:6px 0 14px}
+.pro-ob-dots{display:flex;gap:7px;justify-content:center;margin:10px 0 16px}
+.pro-ob-dots b{width:11px;height:11px;border-radius:50%;background:#cfdfdc;transition:transform .2s,background .2s}
+.pro-ob-dots b.on{background:#1a7a6d;transform:scale(1.25)}
+.pro-ob-row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;align-items:center}
+.pro-ob-skip{background:none;border:0;color:#5b7370;font-weight:700;cursor:pointer;min-height:44px;padding:9px 14px;font-size:15px;text-decoration:underline}
+@media (prefers-reduced-motion:reduce){.pro-ob-card{animation:none}}
+/*PRO-V1-END*/</style>
 </head>
 <body>
 <div class="wrap" id="mainWrap">
@@ -173,13 +192,13 @@ input:focus,select:focus{border-color:#1a7a6d}
     <div id="soonCards" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin:14px 0 4px">
       <div style="background:linear-gradient(180deg,#f3efff,#e8e4ff);border:2px dashed #7c6bd9;border-radius:20px;padding:16px;text-align:center">
         <div style="font-size:44px">🤖</div>
-        <div style="font-weight:800;font-size:20px;margin:6px 0 2px">الذكاء الاصطناعي</div>
+        <div style="font-weight:800;font-size:20px;margin:6px 0 2px;color:#4a4370">الذكاء الاصطناعي</div>
         <div style="color:#4a4370">قريبًا… نُجهِّز لكم مفاجأة جميلة 🎁</div>
         <div style="display:inline-block;margin-top:10px;background:#7c6bd9;color:#fff;border-radius:999px;padding:3px 14px;font-size:13px;font-weight:700">قريبًا</div>
       </div>
       <div style="background:linear-gradient(180deg,#fff7e8,#ffedd5);border:2px dashed #e8a33d;border-radius:20px;padding:16px;text-align:center">
         <div style="font-size:44px">📚</div>
-        <div style="font-weight:800;font-size:20px;margin:6px 0 2px">الفصل الدراسي الثاني</div>
+        <div style="font-weight:800;font-size:20px;margin:6px 0 2px;color:#6b5320">الفصل الدراسي الثاني</div>
         <div style="color:#6b5320">قريبًا… أسئلة الترم الثاني في الطريق 🚀</div>
         <div style="display:inline-block;margin-top:10px;background:#e8a33d;color:#fff;border-radius:999px;padding:3px 14px;font-size:13px;font-weight:700">قريبًا</div>
       </div>
@@ -433,7 +452,7 @@ $("btnHome").onclick=home;
 </script>
 <script>if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js").catch(function(){})}</script>
 <script>
-window.__APP_VER__="22.36";
+window.__APP_VER__="22.37";
 (function(){try{if(sessionStorage.getItem("mw_upd")==="1")return;fetch("version.json?x="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){if(j&&j.v&&j.v!==window.__APP_VER__){sessionStorage.setItem("mw_upd","1");if(navigator.serviceWorker&&navigator.serviceWorker.getRegistration){navigator.serviceWorker.getRegistration().then(function(g){if(g){g.update()}})}setTimeout(function(){location.reload()},700)}}).catch(function(){})}catch(e){}})();
 </script>
 <style>/* friendly skin v22 index */
@@ -497,5 +516,34 @@ function heroCloudBase(p){
   }catch(err){}};
 }catch(e){}})();
 </script>
+<script>/*PRO-V1-BEGIN*/
+/* ==== PRO UPGRADE v1 · تجربة أولى (Onboarding) — تظهر مرة واحدة لأول زيارة بلا أي ملف طفل ==== */
+(function(){try{
+var KEY="mw_onboard_pro_v1";
+if(localStorage.getItem(KEY))return;
+var profs=[];try{profs=JSON.parse(localStorage.getItem("mw_profiles_v1")||"[]")}catch(e){}
+if(profs&&profs.length)return;
+var SLIDES=[
+ {a:"🌟",t:"أهلًا بكم في أبطال المستقبل",b:"تطبيق تعليمي مجاني لأبنائنا من رياض الأطفال حتى الصف التاسع: أسئلة من المنهج الدراسي في صورة لعبة ممتعة اسمها «رحلة المليون»."},
+ {a:"🎯",t:"كيف يلعب طفلكم؟",b:"ينشئ الطفل ملفًا باسمه وصفّه، ثم يجيب عن أسئلة قصيرة ويجمع النقاط والأوسمة، ويقابله لغز تحدٍّ كل خمسة أسئلة ليبقى متحمسًا."},
+ {a:"👨‍👩‍👧",t:"لأولياء الأمور",b:"تقدّم طفلكم يُحفظ على جهازه فقط. ومن «ركن بابا وماما» داخل كل صف يمكنكم متابعة مستواه ومراجعة الأسئلة التي أخطأ فيها معه بهدوء."}
+];
+var i=0,ov,card;
+function close(){try{localStorage.setItem(KEY,"1")}catch(e){}if(ov&&ov.parentNode)ov.parentNode.removeChild(ov)}
+function draw(){
+ var s=SLIDES[i],last=i===SLIDES.length-1;
+ card.innerHTML='<div class="pro-ob-art" aria-hidden="true">'+s.a+'</div><h2>'+s.t+'</h2><p>'+s.b+'</p>'+
+ '<div class="pro-ob-dots" aria-hidden="true">'+SLIDES.map(function(_,k){return '<b class="'+(k===i?"on":"")+'"></b>'}).join("")+'</div>'+
+ '<div class="pro-ob-row"><button type="button" class="btn" id="proObNext">'+(last?"ابدأ اللعب":"التالي")+'</button>'+(last?"":'<button type="button" class="pro-ob-skip" id="proObSkip">تخطّي</button>')+'</div>';
+ var n=document.getElementById("proObNext");if(n){n.addEventListener("click",function(){if(last)close();else{i++;draw()}});n.focus()}
+ var sk=document.getElementById("proObSkip");if(sk)sk.addEventListener("click",close);
+}
+function show(){
+ ov=document.createElement("div");ov.className="pro-ob";ov.setAttribute("role","dialog");ov.setAttribute("aria-modal","true");ov.setAttribute("aria-label","ترحيب بأبطال المستقبل");
+ card=document.createElement("div");card.className="pro-ob-card";ov.appendChild(card);document.body.appendChild(ov);draw();
+}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",function(){setTimeout(show,350)});else setTimeout(show,350);
+}catch(e){}})();
+/*PRO-V1-END*/</script>
 </body>
 </html>
