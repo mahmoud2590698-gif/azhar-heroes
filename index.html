@@ -358,7 +358,7 @@ function showWelcome(c){
   $("wTitle").textContent="أهلًا يا "+c.name+"! 🎉";
   $("wLine1").textContent="أهلًا وسهلًا بك يا "+who+"! ملفك الخاص جاهز، وتقدّمك محفوظ باسمك أنت فقط.";
   $("wCard").innerHTML="⭐ <b>الاسم:</b> "+c.name+"<br>🎂 <b>السن:</b> عمرك "+ageWord(c.age)+"<br>🎓 <b>الصف:</b> "+GRADES[c.grade]+(c.grade>=7?("<br>🏛️ <b>المسار:</b> "+(c.track==="general"?"عام — المواد المشتركة":"أزهر — الباقة الكاملة مع ركن طلاب الأزهر")):"")+"<br>📚 <b>أسئلة صفك:</b> "+arNum(COUNTS[c.grade])+" سؤالًا ولغزًا"+(c.fav?"<br>❤️ <b>مادتك المفضلة:</b> "+c.fav:"");
-  $("wTip").textContent=c.grade>=7?"أنت "+verb+" لتحدي المليون الحقيقي: سلّم جوائز وأسئلة أعمق واستعداد للامتحانات.":c.age<=8?"في عمرك الجميل سنتعلّم ونحن نلعب، وكل إجابة صحيحة ستقرّبك من المليون!":c.age<=10?"أنت "+verb+" لتحديات أكبر: ألغاز أقوى وأسئلة أعمق في كل مواد الفصل الدراسي الأول.":"أنت من كبار الابتدائي و"+(c.gender==="g"?"قدّ":"قدّ")+" المسؤولية: أسئلة بمستوى الأبطال واستعداد حقيقي للامتحانات.";
+  $("wTip").textContent=c.grade>=7?"أنت "+verb+" لتحدي المليون الحقيقي: سلّم جوائز وأسئلة أعمق واستعداد للامتحانات.":c.age<=8?"في عمرك الجميل سنتعلّم ونحن نلعب، وكل إجابة صحيحة ستقرّبك من المليون!":c.age<=10?"أنت "+verb+" لتحديات أكبر: ألغاز أقوى وأسئلة أعمق في كل مواد الفصل الدراسي الأول.":"أنت من كبار الابتدائي وعلى قدر المسؤولية: أسئلة بمستوى الأبطال واستعداد حقيقي للامتحانات.";
   var day=Math.floor((Date.now()-new Date(new Date().getFullYear(),0,0))/864e5);
   $("wQuote").textContent="💡 حكمة اليوم: "+QUOTES[day%QUOTES.length];
   $("btnStart").onclick=function(){openGrade(c.grade)};
@@ -452,7 +452,7 @@ $("btnHome").onclick=home;
 </script>
 <script>if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js").catch(function(){})}</script>
 <script>
-window.__APP_VER__="22.40";
+window.__APP_VER__="22.41";
 (function(){try{if(sessionStorage.getItem("mw_upd")==="1")return;fetch("version.json?x="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){if(j&&j.v&&j.v!==window.__APP_VER__){sessionStorage.setItem("mw_upd","1");if(navigator.serviceWorker&&navigator.serviceWorker.getRegistration){navigator.serviceWorker.getRegistration().then(function(g){if(g){g.update()}})}setTimeout(function(){location.reload()},700)}}).catch(function(){})}catch(e){}})();
 </script>
 <style>/* friendly skin v22 index */
